@@ -1,0 +1,9 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    { "type": "Feature", "geometry": { "type": "LineString", "coordinates": [[24.9400, 60.1700], [24.9420, 60.1710], [24.9445, 60.1712]] }, "properties": { "average_speed": 4.2, "mode": "bicycle" } },
+    { "type": "Feature", "geometry": { "type": "LineString", "coordinates": [[24.9445, 60.1712], [24.9470, 60.1720]] }, "properties": { "average_speed": 1.3, "mode": "walk" } },
+    { "type": "Feature", "geometry": { "type": "LineString", "coordinates": [[24.9400, 60.1690], [24.9470, 60.1695]] }, "properties": { "average_speed": 11.5, "mode": "car" } },
+    { "type": "Feature", "geometry": { "type": "LineString", "coordinates": [[24.9400, 60.1680], [24.9450, 60.1670]] }, "properties": { "average_speed": 2.9, "mode": "running" } }
+  ]
+}

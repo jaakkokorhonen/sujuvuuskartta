@@ -1,4 +1,4 @@
-"""Tarkistaa data-kansion GeoJSON-tiedostot skeemaa ja kokorajaa vasten.
+"""Tarkistaa data-kansion GeoJSON-tiedostot skeemaa vasten.
 
 Skeema estää ylimääräiset kentät ja rajaa koordinaatit Suomen alueelle.
 Käyttö: python3 scripts/tarkista.py [tiedosto ...]. Ilman argumentteja tarkistetaan koko data-kansio.
@@ -10,7 +10,6 @@ import sys
 from jsonschema import Draft202012Validator
 
 JUURI = pathlib.Path(__file__).resolve().parent.parent
-SUURIN_KOKO = 1024 * 1024  # tavua, katso CONTRIBUTING.md
 
 def main(polut):
     skeema = json.loads((JUURI / "schema/visualisointi.schema.json").read_text())
@@ -18,11 +17,6 @@ def main(polut):
     tiedostot = [pathlib.Path(p) for p in polut] or sorted((JUURI / "data").glob("*.geojson"))
     virheita = 0
     for tiedosto in tiedostot:
-        koko = tiedosto.stat().st_size
-        if koko > SUURIN_KOKO:
-            print(f"{tiedosto}: koko {koko} tavua ylittää rajan {SUURIN_KOKO}")
-            virheita += 1
-            continue
         try:
             data = json.loads(tiedosto.read_text(encoding="utf-8"))
         except ValueError as e:

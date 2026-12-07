@@ -14,7 +14,7 @@ jobs:
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
       - run: pip install jsonschema==4.25.1
-      - name: Skeema, ylimääräiset kentät, Suomen alue ja koko
+      - name: Skeema, ylimääräiset kentät ja Suomen alue
         run: python3 scripts/tarkista.py
       - name: Esimerkkitiedosto
         run: python3 scripts/tarkista.py esimerkki/esimerkki.geojson

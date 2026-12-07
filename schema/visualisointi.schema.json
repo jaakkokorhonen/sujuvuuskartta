@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://github.com/jaakkokorhonen/sujuvuuskartta/schema/visualisointi.schema.json",
   "title": "Sujuvuusvilkun julkaistu visualisointi",
-  "description": "GeoJSON FeatureCollection. Kohde on kuljetun segmentin viiva. Ominaisuuksina ovat vain keskinopeus ja kulkutapa. Kentät tulevat Sujuvuusvilkun taulusta segment.",
+  "description": "GeoJSON FeatureCollection. Kohde on kuljetun segmentin viiva. Ominaisuuksina ovat vain keskinopeus, kulkutapa ja aikaikkuna. Keskinopeus on saman segmentin, kulkutavan ja aikaikkunan kulkukertojen keskiarvo. Kentät average_speed ja mode tulevat Sujuvuusvilkun taulusta segment.",
   "type": "object",
   "additionalProperties": false,
   "required": ["type", "features"],
@@ -41,7 +41,7 @@
           "properties": {
             "type": "object",
             "additionalProperties": false,
-            "required": ["average_speed", "mode"],
+            "required": ["average_speed", "mode", "time_window"],
             "properties": {
               "average_speed": {
                 "description": "Keskinopeus metreinä sekunnissa, Sujuvuusvilkun sarake average_speed. Alaraja on sovelluksen nopeusraja 3 km/h.",
@@ -51,6 +51,11 @@
               "mode": {
                 "description": "Kulkutapa, Sujuvuusvilkun sarake mode.",
                 "enum": ["walk", "running", "bicycle", "car"]
+              },
+              "time_window": {
+                "description": "Aikaikkuna viitenä merkkinä: kuukausi 01–12, viikonpäivä 1–7 maanantaista alkaen ja tunti 00–23 Suomen aikaa. Esimerkiksi joulukuun sunnuntai kello 23 on 12723. Päivämäärää ja vuotta ei ole.",
+                "type": "string",
+                "pattern": "^(0[1-9]|1[0-2])[1-7]{1}(2[0-3]|[01][0-9])$"
               }
             }
           }

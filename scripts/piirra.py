@@ -55,10 +55,16 @@ def main():
         s = min((W - 2 * REUNA) / leveys, (H - 2 * REUNA) / korkeus)
         def proj(c):
             return (REUNA + (c[0] * kx - min(xs)) * s, H - REUNA - (c[1] - min(ys)) * s)
+        # Sama tieosuus ja kulkutapa eri aikaikkunoissa piirretään yhtenä viivana,
+        # jonka väri on aikaikkunoiden keskinopeuksien keskiarvo.
+        ryhmat = {}
         for k in kohteet:
-            kmh = k["properties"]["average_speed"] * 3.6
-            d = " ".join(f"{x:.1f},{y:.1f}" for x, y in map(proj, k["geometry"]["coordinates"]))
-            osat.append(f'<polyline points="{d}" fill="none" stroke="{vari(kmh)}" stroke-width="{LEVEYS}" {TYYLIT[k["properties"]["mode"]]}/>')
+            avain = (json.dumps(k["geometry"]["coordinates"]), k["properties"]["mode"])
+            ryhmat.setdefault(avain, []).append(k["properties"]["average_speed"])
+        for (koordinaatit, mode), nopeudet in ryhmat.items():
+            kmh = sum(nopeudet) / len(nopeudet) * 3.6
+            d = " ".join(f"{x:.1f},{y:.1f}" for x, y in map(proj, json.loads(koordinaatit)))
+            osat.append(f'<polyline points="{d}" fill="none" stroke="{vari(kmh)}" stroke-width="{LEVEYS}" {TYYLIT[mode]}/>')
     else:
         osat.append(f'<text x="{W / 2}" y="{H / 2}" fill="#fff" text-anchor="middle">Ei vielä julkaistuja visualisointeja.</text>')
     # Selite: väriasteikko askelineen ja kulkutapojen viivatyylit.

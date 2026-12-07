@@ -14,7 +14,7 @@ Kuvassa ei ole pohjakarttaa, vain julkaistut viivat. Kuva piirretään automaatt
 
 - Kansiossa [data](data) on yksi GeoJSON-tiedosto kutakin hyväksyttyä pull requestia kohden.
 - Kohde on yksi kuljettu tieosuus eli segmentti risteyksestä seuraavaan. Sen viiva tulee Sujuvuusvilkun tieverkosta.
-- Kohteen ominaisuudet ovat vain `average_speed`, keskinopeus metreinä sekunnissa, ja `mode`, kulkutapa `walk`, `running`, `bicycle` tai `car`.
+- Kohteen ominaisuudet ovat vain `average_speed`, keskinopeus metreinä sekunnissa, `mode`, kulkutapa `walk`, `running`, `bicycle` tai `car`, ja `time_window`, aikaikkuna viitenä merkkinä kuukausi 01–12, viikonpäivä 1–7 maanantaista alkaen ja tunti 00–23, esimerkiksi `12723` on joulukuun sunnuntai kello 23. Keskinopeus on saman tieosuuden, kulkutavan ja aikaikkunan kulkukertojen keskiarvo. Päivämäärää ja vuotta ei julkaista.
 - Sallitut kentät on määritelty tiedostossa [schema/visualisointi.schema.json](schema/visualisointi.schema.json).
 
 Visualisoinnit kerätään sovelluksella [Sujuvuusvilkku](https://github.com/jaakkokorhonen/sujuvuusvilkku).

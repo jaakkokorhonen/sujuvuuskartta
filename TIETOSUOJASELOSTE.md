@@ -7,7 +7,7 @@ Repon omistaja, GitHub-käyttäjä [jaakkokorhonen](https://github.com/jaakkokor
 ## Julkaistava tieto
 
 - Lähettäjän omien matkojen kuljetut tieosuudet viivoina.
-- Kunkin tieosuuden keskinopeus ja kulkutapa.
+- Kunkin tieosuuden keskinopeus kulkutavoittain ja aikaikkunoittain. Aikaikkuna on kuukausi, viikonpäivä ja tunti ilman päivämäärää ja vuotta.
 - Lähettäjän GitHub-tili, joka näkyy pull requestissa ja Gitin historiassa.
 
 Aikaleimoja, kulkukertojen määrää eikä Sujuvuusvilkun raakadataa julkaista.

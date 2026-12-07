@@ -26,7 +26,8 @@ Katso [CONTRIBUTING.md](CONTRIBUTING.md). Ennen lähettämistä lue, mitä visua
 ## Lähteet
 
 - Tieverkon geometria © OpenStreetMapin tekijät, lisenssi ODbL, https://www.openstreetmap.org/copyright.
-- Tieverkon geometria ja ominaisuudet Väylävirasto, Digiroad, lisenssi CC BY 4.0, https://vayla.fi/vaylista/aineistot/digiroad.
+- Tieverkon ominaisuudet Fintraffic, Digiroad, digitraffic.fi, lisenssi CC BY 4.0, https://tie.digitraffic.fi/roadnetwork/#/digiroad/2026_02/.
+- Kevyen liikenteen väylien leveydet Helsingin kaupunki, lisenssi CC BY 4.0.
 
 ## Lisenssit
 

@@ -24,13 +24,20 @@ jobs:
     needs: tarkista
     runs-on: ubuntu-latest
     permissions:
-      contents: write
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.julkaisu.outputs.page_url }}
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
       - run: python3 scripts/piirra.py
-      - name: Tallenna kuva
+      - name: Kokoa julkaistava kansio
         run: |
-          git add kuva/sujuvuuskartta.svg
-          if git diff --cached --quiet; then echo "Kuva ei muuttunut."; exit 0; fi
-          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -m "Piirrä sujuvuuskartta"
-          git push
+          mkdir _site
+          cp kuva/sujuvuuskartta.svg kuva/LICENSE.txt _site/
+      - uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
+        with:
+          path: _site
+      - id: julkaisu
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1

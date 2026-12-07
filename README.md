@@ -2,21 +2,20 @@
 
 Sujuvuuskartta Sujuvuusvilkun käyttäjien itse julkaisemista reiteistä: kuljettujen tieosuuksien keskinopeus kulkutavoittain Sujuvuusvilkun tieverkolla. Ei aikaleimoja eikä raakadataa. Data ODbL, kartta CC BY 4.0.
 
-![Sujuvuuskartta](kuva/sujuvuuskartta.svg)
+![Sujuvuuskartta](https://jaakkokorhonen.github.io/sujuvuuskartta/sujuvuuskartta.svg)
 
 ## Kartan lukeminen
 
 Väri kertoo keskinopeuden samalla asteikolla kuin Sujuvuusvilkun kartassa. Asteikko on käänteinen turbo logaritmisena 3–140 km/h, joten hidas on punainen ja nopea violetti. Kulkutapa erottuu viivatyylistä. Kävely on pisteinä, juoksu katkoviivana, pyöräily viiva-pisteenä ja autoilu yhtenäisenä viivana.
 
-Kuvassa ei ole pohjakarttaa, vain julkaistut viivat. Kuva piirretään automaattisesti data-kansiosta, kun pull request on yhdistetty päähaaraan.
+Kuvassa ei ole pohjakarttaa, vain julkaistut viivat. Kuva piirretään automaattisesti data-kansiosta, kun pull request on yhdistetty päähaaraan ja julkaistaan GitHub Pagesissa. Kuvaa ei tallenneta repoon.
 
 ## Aineisto
 
 - Kansiossa [data](data) on yksi GeoJSON-tiedosto kutakin hyväksyttyä pull requestia kohden.
 - Kohde on yksi kuljettu tieosuus eli segmentti risteyksestä seuraavaan. Sen viiva tulee Sujuvuusvilkun tieverkosta.
-- Kohteen ominaisuudet ovat vain `average_speed`, keskinopeus metreinä sekunnissa, ja `mode`, kulkutapa `walk`, `running`, `bicycle` tai `car`.
+- Kohteen ominaisuudet ovat vain `average_speed`, keskinopeus metreinä sekunnissa, `mode`, kulkutapa `walk`, `running`, `bicycle` tai `car`, ja `time_window`, aikaikkuna viitenä merkkinä kuukausi 01–12, viikonpäivä 1–7 maanantaista alkaen ja tunti 00–23, esimerkiksi `12723` on joulukuun sunnuntai kello 23. Keskinopeus on saman tieosuuden, kulkutavan ja aikaikkunan kulkukertojen keskiarvo. Päivämäärää ja vuotta ei julkaista.
 - Sallitut kentät on määritelty tiedostossa [schema/visualisointi.schema.json](schema/visualisointi.schema.json).
-- Jokainen visualisointi on lähettäjänsä omista matkoista. Aineisto ei ole otos eikä kuvaa kenenkään muun liikkumista.
 
 Visualisoinnit kerätään sovelluksella [Sujuvuusvilkku](https://github.com/jaakkokorhonen/sujuvuusvilkku).
 

@@ -16,7 +16,7 @@ Aikaleimoja ja kulkukertojen määrää ei julkaista. Tarkistus hylkää tiedost
 
 1. Vie visualisointi Sujuvuusvilkusta GeoJSON-tiedostona. Vienti sovelluksesta on vielä suunnitteilla.
 2. Forkkaa tämä repo ja lisää tiedosto kansioon `data/`. Nimeä se GitHub-tunnuksellasi ja päivämäärällä, esimerkiksi `data/tunnus-2026-12-07.geojson`.
-3. Avaa pull request ja vahvista pohjan valintaruuduilla, että reitit ovat omiasi ja että julkaiset ne julkisesti.
+3. Avaa pull request. Lähettämällä julkaiset visualisoinnin repon lisenssillä, [GitHubin käyttöehtojen kohta D.6](https://docs.github.com/en/site-policy/github-terms/github-terms-of-service#6-contributions-under-repository-license).
 4. Tarkistus ajetaan automaattisesti. Se tarkistaa skeeman, ylimääräiset kentät ja että geometria on Suomen alueella. Tiedoston koolle ei ole rajaa. Käyttäjä 7.12.2026: "jos tulee liikaa dataa, rendataan readmen kuva pipelinessä. mutta ei se ole syy olla ottamatta dataa vastaan".
 5. Repon ylläpitäjä katselmoi ja yhdistää pull requestin. Yhdistämisen jälkeen README:n kuva piirretään uudelleen.
 

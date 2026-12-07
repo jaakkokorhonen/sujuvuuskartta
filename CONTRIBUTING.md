@@ -1,0 +1,34 @@
+# Visualisoinnin lähettäminen
+
+## Mitä visualisointi paljastaa
+
+Visualisointi julkaistaan avoimessa repossa kaikkien nähtäväksi. Lue tämä ennen lähettämistä.
+
+- **Reitit.** Toistuvat tieosuudet näyttävät, missä kuljet, esimerkiksi työmatkan ja harrastusten paikat.
+- **Kodin alue.** Sujuvuusvilkku ei tallenna ensimmäistä tieosuutta, mutta monen matkan tieosuudet kasautuvat kodin ympärille ja näyttävät kodin alueen. Rajaa kodin alue pois ennen lähettämistä.
+- **Nopeudet.** Autoilun keskinopeus voi näyttää ylinopeuden tieosuudella, jonka nopeusrajoitus tiedetään.
+- **Kulkutapa.** Näkyy, kävelitkö, juoksitko, pyöräilitkö vai ajoitko.
+- **Lähettäjä.** Pull request näyttää GitHub-tilisi, joten visualisointi yhdistyy tiliisi.
+
+Aikaleimoja ja kulkukertojen määrää ei julkaista. Tarkistus hylkää tiedoston, jossa ne ovat.
+
+## Lähettäminen
+
+1. Vie visualisointi Sujuvuusvilkusta GeoJSON-tiedostona. Vienti sovelluksesta on vielä suunnitteilla.
+2. Forkkaa tämä repo ja lisää tiedosto kansioon `data/`. Nimeä se GitHub-tunnuksellasi ja päivämäärällä, esimerkiksi `data/tunnus-2026-12-07.geojson`.
+3. Avaa pull request ja vahvista pohjan valintaruuduilla, että reitit ovat omiasi ja että julkaiset ne julkisesti.
+4. Tarkistus ajetaan automaattisesti. Se tarkistaa skeeman, ylimääräiset kentät, että geometria on Suomen alueella ja että tiedosto on enintään 1 MiB. Raja 1 MiB on oletus, joka vastaa noin 3 000 tieosuutta.
+5. Repon ylläpitäjä katselmoi ja yhdistää pull requestin. Yhdistämisen jälkeen README:n kuva piirretään uudelleen.
+
+Paikallinen tarkistus:
+
+```sh
+pip install jsonschema==4.25.1
+python3 scripts/tarkista.py data/tunnus-2026-12-07.geojson
+```
+
+Kansiossa [esimerkki](esimerkki) on keksitty esimerkkitiedosto. Se ei ole oikeaa reittidataa eikä se näy kartalla.
+
+## Poisto
+
+Voit pyytää visualisointisi poistoa, katso [TIETOSUOJASELOSTE.md](TIETOSUOJASELOSTE.md). Poisto poistaa tiedoston repon nykyisestä versiosta ja kartasta. **Poisto ei poista tietoa Gitin historiasta.** Aiemmat commitit, forkit ja muiden tekemät kopiot säilyttävät tiedoston.

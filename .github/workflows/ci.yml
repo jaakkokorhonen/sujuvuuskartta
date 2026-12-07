@@ -1,0 +1,36 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  tarkista:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - run: pip install jsonschema==4.25.1
+      - name: Skeema, ylimääräiset kentät, Suomen alue ja koko
+        run: python3 scripts/tarkista.py
+      - name: Esimerkkitiedosto
+        run: python3 scripts/tarkista.py esimerkki/esimerkki.geojson
+
+  piirra:
+    if: github.event_name == 'push'
+    needs: tarkista
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - run: python3 scripts/piirra.py
+      - name: Tallenna kuva
+        run: |
+          git add kuva/sujuvuuskartta.svg
+          if git diff --cached --quiet; then echo "Kuva ei muuttunut."; exit 0; fi
+          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -m "Piirrä sujuvuuskartta"
+          git push

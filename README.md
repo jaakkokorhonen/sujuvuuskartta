@@ -1,2 +1,36 @@
 # sujuvuuskartta
+
 Sujuvuuskartta Sujuvuusvilkun käyttäjien itse julkaisemista reiteistä: kuljettujen tieosuuksien keskinopeus kulkutavoittain Sujuvuusvilkun tieverkolla. Ei aikaleimoja eikä raakadataa. Data ODbL, kartta CC BY 4.0.
+
+![Sujuvuuskartta](kuva/sujuvuuskartta.svg)
+
+## Kartan lukeminen
+
+Väri kertoo keskinopeuden samalla asteikolla kuin Sujuvuusvilkun kartassa. Asteikko on käänteinen turbo logaritmisena 3–140 km/h, joten hidas on punainen ja nopea violetti. Kulkutapa erottuu viivatyylistä. Kävely on pisteinä, juoksu katkoviivana, pyöräily viiva-pisteenä ja autoilu yhtenäisenä viivana.
+
+Kuvassa ei ole pohjakarttaa, vain julkaistut viivat. Kuva piirretään automaattisesti data-kansiosta, kun pull request on yhdistetty päähaaraan.
+
+## Aineisto
+
+- Kansiossa [data](data) on yksi GeoJSON-tiedosto kutakin hyväksyttyä pull requestia kohden.
+- Kohde on yksi kuljettu tieosuus eli segmentti risteyksestä seuraavaan. Sen viiva tulee Sujuvuusvilkun tieverkosta.
+- Kohteen ominaisuudet ovat vain `average_speed`, keskinopeus metreinä sekunnissa, ja `mode`, kulkutapa `walk`, `running`, `bicycle` tai `car`.
+- Sallitut kentät on määritelty tiedostossa [schema/visualisointi.schema.json](schema/visualisointi.schema.json).
+- Jokainen visualisointi on lähettäjänsä omista matkoista. Aineisto ei ole otos eikä kuvaa kenenkään muun liikkumista.
+
+Visualisoinnit kerätään sovelluksella [Sujuvuusvilkku](https://github.com/jaakkokorhonen/sujuvuusvilkku).
+
+## Lähettäminen
+
+Katso [CONTRIBUTING.md](CONTRIBUTING.md). Ennen lähettämistä lue, mitä visualisointi paljastaa. Tietosuojaseloste on tiedostossa [TIETOSUOJASELOSTE.md](TIETOSUOJASELOSTE.md).
+
+## Lähteet
+
+- Tieverkon geometria © OpenStreetMapin tekijät, lisenssi ODbL, https://www.openstreetmap.org/copyright.
+- Tieverkon geometria ja ominaisuudet Väylävirasto, Digiroad, lisenssi CC BY 4.0, https://vayla.fi/vaylista/aineistot/digiroad.
+
+## Lisenssit
+
+- Kansio [data](data): Open Database License 1.0, [data/LICENSE.txt](data/LICENSE.txt).
+- Kansio [kuva](kuva): Creative Commons Nimeä 4.0, [kuva/LICENSE.txt](kuva/LICENSE.txt).
+- Koodi eli kansiot [scripts](scripts), [schema](schema) ja [.github](.github): GNU Affero General Public License 3.0 kuten Sujuvuusvilkussa, [LICENSE](LICENSE).

@@ -2,13 +2,13 @@
 
 Sujuvuuskartta Sujuvuusvilkun käyttäjien itse julkaisemista reiteistä: kuljettujen tieosuuksien keskinopeus kulkutavoittain Sujuvuusvilkun tieverkolla. Ei aikaleimoja eikä raakadataa. Data ODbL, kartta CC BY 4.0.
 
-![Sujuvuuskartta](kuva/sujuvuuskartta.svg)
+![Sujuvuuskartta](https://jaakkokorhonen.github.io/sujuvuuskartta/sujuvuuskartta.svg)
 
 ## Kartan lukeminen
 
 Väri kertoo keskinopeuden samalla asteikolla kuin Sujuvuusvilkun kartassa. Asteikko on käänteinen turbo logaritmisena 3–140 km/h, joten hidas on punainen ja nopea violetti. Kulkutapa erottuu viivatyylistä. Kävely on pisteinä, juoksu katkoviivana, pyöräily viiva-pisteenä ja autoilu yhtenäisenä viivana.
 
-Kuvassa ei ole pohjakarttaa, vain julkaistut viivat. Kuva piirretään automaattisesti data-kansiosta, kun pull request on yhdistetty päähaaraan.
+Kuvassa ei ole pohjakarttaa, vain julkaistut viivat. Kuva piirretään automaattisesti data-kansiosta, kun pull request on yhdistetty päähaaraan ja julkaistaan GitHub Pagesissa. Kuvaa ei tallenneta repoon.
 
 ## Aineisto
 

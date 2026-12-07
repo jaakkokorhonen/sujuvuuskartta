@@ -18,7 +18,7 @@ Sujuvuuskartta, joka näyttää kuljettujen tieosuuksien keskinopeudet kulkutavo
 
 ## Käsittelyn peruste
 
-Lähettäjän suostumus, tietosuoja-asetuksen 6 artiklan 1 kohdan a alakohta. Lähettäjä antaa suostumuksen pull request -pohjan valintaruuduilla vahvistamalla, että reitit ovat hänen omiaan ja että hän julkaisee ne julkisesti.
+Lähettäjän suostumus, tietosuoja-asetuksen 6 artiklan 1 kohdan a alakohta. Lähettäjä antaa suostumuksen pull request -pohjan valintaruudulla vahvistamalla, että hän julkaisee visualisoinnin julkisesti.
 
 Päätös: peruste on suostumus. Peruste: lähettäjä julkaisee omat reittinsä itse ja vahvistaa sen pull request -pohjan valintaruudulla.
 

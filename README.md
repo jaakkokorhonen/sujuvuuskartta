@@ -16,7 +16,6 @@ Kuvassa ei ole pohjakarttaa, vain julkaistut viivat. Kuva piirretään automaatt
 - Kohde on yksi kuljettu tieosuus eli segmentti risteyksestä seuraavaan. Sen viiva tulee Sujuvuusvilkun tieverkosta.
 - Kohteen ominaisuudet ovat vain `average_speed`, keskinopeus metreinä sekunnissa, ja `mode`, kulkutapa `walk`, `running`, `bicycle` tai `car`.
 - Sallitut kentät on määritelty tiedostossa [schema/visualisointi.schema.json](schema/visualisointi.schema.json).
-- Jokainen visualisointi on lähettäjänsä omista matkoista. Aineisto ei ole otos eikä kuvaa kenenkään muun liikkumista.
 
 Visualisoinnit kerätään sovelluksella [Sujuvuusvilkku](https://github.com/jaakkokorhonen/sujuvuusvilkku).
 
